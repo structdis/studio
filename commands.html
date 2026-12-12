@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commands | DisStruct Studio</title>
+<meta name="description" content="Customer commands for Discord server requests, builds, makeovers and configuration snapshots.">
+<link rel="stylesheet" href="style.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span> DisStruct Studio</a>
+  <nav aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a aria-current="page" href="commands.html">Commands</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="https://structdis.github.io/studio/disstruct-legal/">Legal</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Customer commands</h1>
+  <p class="intro">Start with <code>/studio</code> in the home Discord. Choose Ask a Question for approval help or Request history to find an existing ticket.</p>
+  <p>In the home Discord, open the Apps menu on a ticket message for <strong>DisStruct: Request Status</strong> or on your own profile for <strong>DisStruct: Customer Requests</strong>.</p>
+  <p>Enter commands in Discord. Options are required unless marked optional.</p>
+  <div class="tools" hidden>
+    <label>Find a command<input type="search" id="search" placeholder="Try snapshot or approval"></label>
+    <label>Service<select id="category"><option value="">All services</option></select></label>
+    <button id="reset">Reset</button>
+    <output id="count" aria-live="polite"></output>
+  </div>
+
+  <section>
+    <h2>Quick help</h2>
+    <p>Use this in any server with DisStruct installed.</p>
+    <dl class="commands">
+      <dt><code>/disstruct help</code></dt>
+      <dd>Show the customer workflows.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Install DisStruct</h2>
+    <p>Start in the home Discord. Install the bot in a server you own.</p>
+    <dl class="commands">
+      <dt><code>/disstruct customer invite</code></dt>
+      <dd>Get the installation link after customer approval.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Private requests</h2>
+    <p>Open, list and close requests in the home Discord. Choose Advice to ask for approval. Other services require approval. Link a design ticket from your own server after approval.</p>
+    <dl class="commands">
+      <dt><code>/disstruct request open</code></dt>
+      <dd>Open a private service or support ticket. <small>Options — type</small></dd>
+      <dt><code>/disstruct request status</code></dt>
+      <dd>Check a request you participate in. <small>Options — id</small></dd>
+      <dt><code>/disstruct request list</code></dt>
+      <dd>List your 15 most recent requests.</dd>
+      <dt><code>/disstruct request close</code></dt>
+      <dd>Close your request. <small>Options — id</small></dd>
+      <dt><code>/disstruct request link</code></dt>
+      <dd>Link your design request from the server you own. <small>Options — id</small></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Cosmetic makeovers</h2>
+    <p>As an approved server owner, inspect your server and preview the proposed names. Review the saved plan before approving its code.</p>
+    <dl class="commands">
+      <dt><code>/disstruct makeover inspect</code></dt>
+      <dd>Check readiness, editable roles, supported channels, job conflicts and storage.</dd>
+      <dt><code>/disstruct makeover preview</code></dt>
+      <dd>Create a read-only frozen rename plan. <small>Options — theme, scope</small></dd>
+      <dt><code>/disstruct makeover show</code></dt>
+      <dd>Review the saved plan and use the owner approval button for a draft.</dd>
+      <dt><code>/disstruct makeover approve</code></dt>
+      <dd>Authorize exact preview. <small>Options — code</small></dd>
+      <dt><code>/disstruct makeover status</code></dt>
+      <dd>Review the full draft, approve it or discard it before approval. Follow live rename or rollback progress in a private reply for up to 13 minutes.</dd>
+      <dt><code>/disstruct makeover audit</code></dt>
+      <dd>Compare actual names with approved plan.</dd>
+      <dt><code>/disstruct makeover authorize-rollback</code></dt>
+      <dd>Approve name rollback. <small>Options — code</small></dd>
+      <dt><code>/disstruct makeover approve-leave</code></dt>
+      <dd>Accept the finished makeover or rollback, save a verified snapshot and leave automatically. The status button does the same. <small>Options — code</small></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Builds and renovations</h2>
+    <p>As an approved server owner, review the plan prepared for you. Approval and permission for the bot to leave are separate decisions.</p>
+    <dl class="commands">
+      <dt><code>/disstruct build inspect</code></dt>
+      <dd>Check readiness, available role and channel slots, job conflicts and storage. See <a href="how-it-works.html#role-order">role order and permissions</a>.</dd>
+      <dt><code>/disstruct build consultation</code></dt>
+      <dd>View consultation questions for a design profile. <small>Options — profile</small></dd>
+      <dt><code>/disstruct build show</code></dt>
+      <dd>Review the frozen plan and use the owner approval button for a draft.</dd>
+      <dt><code>/disstruct build approve</code></dt>
+      <dd>Approve exact build preview. <small>Options — code</small></dd>
+      <dt><code>/disstruct build status</code></dt>
+      <dd>Review the full draft, approve it or discard it before approval. Follow live build progress in a private reply for up to 13 minutes.</dd>
+      <dt><code>/disstruct build audit</code></dt>
+      <dd>Check created objects and settings.</dd>
+      <dt><code>/disstruct build approve-leave</code></dt>
+      <dd>Accept the completed build, save a verified snapshot and leave automatically. The status button does the same. <small>Options — code</small></dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Snapshots and recovery</h2>
+    <p>Protection help is open to everyone. Saving and recovery require an approved customer who owns the server. Reinvite DisStruct to inspect saved versions after handover. Selective recovery requires separate build approval.</p>
+    <dl class="commands">
+      <dt><code>/disstruct vault capture</code></dt>
+      <dd>Save a standalone configuration snapshot outside the version history.</dd>
+      <dt><code>/disstruct vault protect</code></dt>
+      <dd>Save your original configuration. <small>Options — name (optional), note (optional)</small></dd>
+      <dt><code>/disstruct vault sync</code></dt>
+      <dd>Save a new version with an optional private label and note. <small>Options — name (optional), note (optional)</small></dd>
+      <dt><code>/disstruct vault health</code></dt>
+      <dd>Decrypt every protection version and check its link to the previous capture and the saved history.</dd>
+      <dt><code>/disstruct vault versions</code></dt>
+      <dd>Browse named versions and download the private notes for that page. <small>Options — page (optional)</small></dd>
+      <dt><code>/disstruct vault compare</code></dt>
+      <dd>Compare version changes in a chart and download the detailed report. <small>Options — from, to</small></dd>
+      <dt><code>/disstruct vault restore-preview</code></dt>
+      <dd>Preview a saved version against this server. <small>Options — version, source (optional)</small></dd>
+      <dt><code>/disstruct vault restore-plan</code></dt>
+      <dd>Select up to 25 comma-separated source IDs from the preview, including missing parent categories. Leave IDs blank for all eligible additions. <small>Options — version, source (optional), ids (optional)</small></dd>
+      <dt><code>/disstruct vault restore-show</code></dt>
+      <dd>Retrieve a frozen draft and its approval record. <small>Options — code</small></dd>
+      <dt><code>/disstruct vault restore-approve</code></dt>
+      <dd>Record consent for the draft without changing your server. <small>Options — code</small></dd>
+      <dt><code>/disstruct vault restore-build</code></dt>
+      <dd>Prepare a recovery build from an approved draft with explicit IDs. Review the attached plan and approve it through build status before staff apply it. <small>Options — code</small></dd>
+      <dt><code>/disstruct vault finish</code></dt>
+      <dd>End a vault-only visit as server owner. Verify or save the current configuration before leaving, or leave without saving. <small>Options — mode</small></dd>
+      <dt><code>/disstruct vault protection-help</code></dt>
+      <dd>Learn how protection and versioned snapshots work.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    DisStruct Studio · Independent project · <a href="mailto:structdis@gmail.com">structdis@gmail.com</a><br>
+    <span class="meta">Legal information lives at <a href="https://structdis.github.io/studio/disstruct-legal/">structdis.github.io/studio/disstruct-legal/</a>.</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DisStruct Studio — Discord server design, protection and recovery</title>
+<meta name="description" content="DisStruct Studio is a private Discord service for designing new servers, non-destructive renovations, cosmetic makeovers, encrypted server protection and safe recovery.">
+<link rel="stylesheet" href="style.css">
+<script src="layouts.js" defer></script>
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span> DisStruct Studio</a>
+  <nav aria-label="Site navigation">
+    <a aria-current="page" href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="commands.html">Commands</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="https://structdis.github.io/studio/disstruct-legal/">Legal</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Discord server studio</p>
+      <h1>Give your community a place of its own.</h1>
+      <p>Plan a new server, reshape your channels or save a snapshot. Review every proposed build and makeover before you approve it in Discord.</p>
+      <div class="hero-cta">
+        <a class="btn" href="dashboard.html">Open dashboard</a>
+        <a class="btn btn--ghost" href="commands.html">Explore commands</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="preview" aria-label="Channel preview">
+    <div class="preview-head">
+      <div>
+        <p class="eyebrow">Explore a server layout</p>
+        <div class="switch" id="layouts" aria-label="Server examples" role="group">
+          <button data-preset="gaming" aria-pressed="true">Gaming</button>
+          <button data-preset="creator" aria-pressed="false">Creative</button>
+          <button data-preset="education" aria-pressed="false">Study</button>
+        </div>
+      </div>
+      <label>Channel style
+        <select id="theme"><option value="modern">Modern</option><option value="ornate">Ornate</option><option value="minimal">Minimal</option></select>
+      </label>
+    </div>
+    <noscript>Enable JavaScript to explore the channel layouts.</noscript>
+    <div id="rooms"></div>
+    <p class="legend">🔊 Voice room &nbsp; · &nbsp; 📣 Read-only for members &nbsp; · &nbsp; 🔒 Private channel</p>
+  </section>
+
+  <section>
+    <h2 id="what-we-do">What we do</h2>
+    <p>We offer four main services. Each is independent, so you can take what you need and leave the rest.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge badge--green">Core</span>
+        <h3>New server design</h3>
+        <p>A complete, owner-approved build of a fresh Discord server: role profiles, themed categories, text and voice channels, scoped permissions and safety settings. A local AI model can also draft a fully custom layout from your brief.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Non-destructive</span>
+        <h3>Additive renovation</h3>
+        <p>Add missing roles, sections and rooms to a server you already use — without deleting existing channels, messages or permissions. Existing layout is preserved.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Cosmetic</span>
+        <h3>Cosmetic makeover</h3>
+        <p>A read-only preview of an exact rename and restyle plan, frozen for the owner to approve before anything changes. Rollback is available if you change your mind.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">At handover</span>
+        <h3>Snapshots and recovery</h3>
+        <p>When you accept the finished work, DisStruct verifies the result, saves an encrypted configuration snapshot and leaves. Invite it back to compare versions or plan recovery.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="how-to-get-started">How to get started</h2>
+    <ol class="steps">
+      <li><strong>Join the home Discord.</strong> This is where you're approved as a customer and open private tickets. <br><a href="https://discord.gg/6nVpw8YBjs">Join here →</a></li>
+      <li><strong>Open a ticket.</strong> Use <code>/disstruct request open</code> for a new server, renovation, makeover, recovery or advice. Tickets are private and staff-reviewed.</li>
+      <li><strong>Approve the exact plan.</strong> Every build or makeover produces a frozen preview you must review and approve before any change is made.</li>
+      <li><strong>Check the result and confirm.</strong> Open the build or makeover status in your server. Confirm the finished work to save the final snapshot and have DisStruct leave automatically.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="legal">Legal &amp; privacy</h2>
+    <p>DisStruct Studio is an independent service. Read the documents below before using any command or sharing a server link with us.</p>
+    <div class="legal-row">
+      <a href="https://structdis.github.io/studio/disstruct-legal/terms.html">Terms of Service</a>
+      <a href="https://structdis.github.io/studio/disstruct-legal/privacy.html">Privacy Policy</a>
+    </div>
+  </section>
+
+  <footer>
+    DisStruct Studio · Independent project · <a href="mailto:structdis@gmail.com">structdis@gmail.com</a><br>
+    <span class="meta">Legal information lives at <a href="https://structdis.github.io/studio/disstruct-legal/">structdis.github.io/studio/disstruct-legal/</a>.</span>
+  </footer>
+</main>
+</body>
+</html>

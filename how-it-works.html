@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works | DisStruct Studio</title>
+<meta name="description" content="How DisStruct Studio builds, renovates and restyles Discord servers: frozen previews, owner approval, encrypted snapshots and safe handover.">
+<link rel="stylesheet" href="style.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span> DisStruct Studio</a>
+  <nav aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a aria-current="page" href="how-it-works.html">How it works</a>
+    <a href="commands.html">Commands</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="https://structdis.github.io/studio/disstruct-legal/">Legal</a>
+  </nav>
+</header>
+
+<main>
+  <h1>How DisStruct Studio works</h1>
+  <p class="intro">Review the proposed build or makeover before approving it. A local model helps draft designs. The bot saves encrypted snapshots of your server configuration.</p>
+
+  <section>
+    <h2 id="the-approval-loop">The approval loop</h2>
+    <ol class="steps">
+      <li><strong>Check readiness.</strong> Use the build or makeover inspect command to check permissions, the current layout, storage and conflicting jobs.</li>
+      <li><strong>Review the frozen plan.</strong> Open the full plan from show or status. Check each proposed change and the 12-character code. To start over, the owner can select <strong>Discard draft</strong> before approval, even if the preview contains no changes.</li>
+      <li><strong>Approve the exact draft.</strong> The current server owner can select the approval button or enter the matching code. The operator starts the approved work separately.</li>
+      <li><strong>Save a safety snapshot.</strong> Before a build, makeover, resume or rename rollback, the bot encrypts and verifies a configuration snapshot. A failed check pauses that run before changes. These snapshots are separate from your versioned protection history.</li>
+      <li><strong>Watch progress.</strong> Run the status command during a job for private updates lasting up to 13 minutes. Run it again to refresh. We audit the result against the approved plan.</li>
+      <li><strong>Accept the finished server.</strong> Check the result, then run <code>/disstruct build status</code> or <code>/disstruct makeover status</code>. The server owner selects <strong>Confirm result, save snapshot &amp; leave</strong>. DisStruct audits the work, saves a verified encrypted version, gives you a receipt and leaves. If a check fails, it stays so you can resolve the issue.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="what-we-can-do">What we can do</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="badge badge--green">Fresh build</span>
+        <h3>Create a new server layout</h3>
+        <p>Choose a preset or a custom design based on your brief. Review themed roles, categories, text and voice channels, access rules and safety settings before work begins.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Non-destructive</span>
+        <h3>Add structure to an existing server</h3>
+        <p>The <code>expand</code> mode reuses compatible categories and adds missing sections. Your existing channels, messages and permissions are preserved — we only fill gaps.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Cosmetic</span>
+        <h3>Restyle with rollback</h3>
+        <p>A makeover is a read-only rename plan. You preview the exact renames and warnings, approve, and apply. If you change your mind, the owner authorises a rollback to the previous names.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--green">Encrypted</span>
+        <h3>Snapshot and protect your server</h3>
+        <p><code>/disstruct vault protect</code> saves an encrypted baseline. Use <code>/disstruct vault sync</code> after changes to save another version. The vault uses AES-256-GCM and checks snapshot integrity when reading.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="role-order">Review your roles</h2>
+    <p>New build plans list four roles from highest to lowest. Your theme sets the names and colours. Staff and moderators appear in separate groups in the member list.</p>
+    <ol>
+      <li><strong>Staff</strong> can manage messages and threads and moderate members.</li>
+      <li><strong>Moderators</strong> can manage messages and moderate members.</li>
+      <li><strong>VIP</strong> sits above Member so its colour takes priority when someone has both roles.</li>
+      <li><strong>Member</strong> is the general community role. Neither VIP nor Member adds server permissions.</li>
+    </ol>
+    <p>Assign roles yourself after review. Check the permissions everyone inherits from <code>@everyone</code>, other roles and channel overrides before inviting members. DisStruct checks the new roles against the approved plan before handover.</p>
+  </section>
+
+  <section>
+    <h2 id="temporary-access">Temporary access</h2>
+    <p>DisStruct works in your server for the project. Approving a plan allows the work to begin. You accept the result separately. There are no scheduled backups or background checks after departure.</p>
+    <p>Keep your snapshot receipt. The first handover creates a baseline if you have none. Later handovers add versions without replacing earlier ones. To update your server, review history or plan recovery, use <code>/disstruct customer invite</code> in the home Discord to reinstall DisStruct.</p>
+  </section>
+
+  <section>
+    <h2 id="what-we-capture">What a snapshot captures</h2>
+    <p>Give a capture a name such as “Before channel redesign” and add a private note. The vault encrypts these details with the snapshot. Keep any notes you download from Discord private.</p>
+    <p>Use <code>/disstruct vault health</code> to check the full protection history. A comparison chart shows additions, removals and changes. The attached report identifies the resources and fields.</p>
+    <p>For a selective recovery draft, copy up to 25 source IDs from the restore preview into the <code>ids</code> field, separated by commas. Include missing parent categories. Review the draft before recording consent. Run <code>/disstruct vault restore-build</code> with the approved draft code. Review the attached build and use <code>/disstruct build status</code> to approve it. After staff apply the build, confirm the result to save a snapshot and remove DisStruct.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="badge badge--green">Captured</span>
+        <h3>In the snapshot</h3>
+        <p>Guild settings, roles, categories, channels, channel permission overwrites, and AutoMod rules.</p>
+      </article>
+      <article class="card">
+        <span class="badge badge--amber">Not captured</span>
+        <h3>Outside this format</h3>
+        <p>Messages, members and their role assignments, threads, onboarding, uploaded asset files, and third-party integrations.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="limits">Honest limits</h2>
+    <p>We'd rather tell you what isn't available than over-promise. As of the current release:</p>
+    <ul>
+      <li><strong>Selective recovery adds missing items.</strong> New roles have no permissions or members. New categories, text and voice channels are hidden from ordinary members. Owners and administrators can see them. Existing items stay intact. Messages, topics, role styling, original permissions and ownership are excluded.</li>
+      <li><strong>You approve every change.</strong> No command applies changes without the current server owner approving a matching frozen code.</li>
+      <li><strong>You control departure.</strong> Only the current owner can confirm the finished project. No separate operator action is required to leave.</li>
+      <li><strong>Back for a snapshot or recovery preview?</strong> When no project needs handover, the server owner can run <code>/disstruct vault finish</code>. Choose to verify the latest snapshot and save a new version if needed, or leave without saving. Keep the receipt for your next visit.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 id="privacy">Privacy by design</h2>
+    <p>Ticket channels restrict access to the requester, the bot and authorised staff. Server administrators also have access. We retain structured request records for support. Configuration snapshots exclude chat transcripts.</p>
+  </section>
+
+  <footer>
+    DisStruct Studio · Independent project · <a href="mailto:structdis@gmail.com">structdis@gmail.com</a><br>
+    <span class="meta">Legal information lives at <a href="https://structdis.github.io/studio/disstruct-legal/">structdis.github.io/studio/disstruct-legal/</a>.</span>
+  </footer>
+</main>
+</body>
+</html>

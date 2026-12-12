@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Customer dashboard | DisStruct Studio</title>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="studio.js?v=2" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span aria-hidden="true">◈</span> DisStruct Studio</a>
+  <nav aria-label="Site navigation">
+    <a href="index.html">Home</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="commands.html">Commands</a>
+    <a aria-current="page" href="dashboard.html">Dashboard</a>
+    <a href="https://structdis.github.io/studio/disstruct-legal/">Legal</a>
+  </nav>
+</header>
+<main>
+  <p class="eyebrow">Customer dashboard</p>
+  <h1>My requests</h1>
+  <p>In the <a href="https://discord.gg/6nVpw8YBjs">home Discord</a>, run <code>/studio</code> and select <strong>My dashboard report</strong>. Download the JSON file, then open it here. Repeat to refresh your progress.</p>
+  <noscript>Enable JavaScript to read reports and prepare a brief.</noscript>
+  <section class="card">
+    <h2>Open a private report</h2>
+    <p>This page reads the file in memory on your device. It sends nothing to a server. Keep the downloaded copy private.</p>
+    <label>DisStruct report <input id="report" type="file" accept=".json,application/json"></label>
+    <div class="hero-cta"><button id="demo">View sample report</button><button id="clear">Clear report</button></div>
+    <p role="status" id="summary">No report open.</p>
+    <div id="records" class="grid"></div>
+  </section>
+  <section>
+    <h2>Plan your next request</h2>
+    <p>Choose a service and answer the questions that matter to you. Leave out passwords, tokens and private messages. Drafts stay in this tab and disappear when you leave or refresh.</p>
+    <label>Service<select id="service" autocomplete="off">
+      <option value="new">New Server</option><option value="renovation">Renovation</option><option value="makeover">Makeover</option><option value="recovery">Recovery Support</option><option value="advice">Ask a Question</option>
+    </select></label>
+    <div class="planner">
+      <div id="questions"></div>
+      <div class="card review">
+        <p class="eyebrow">Discord preview</p>
+        <h3><label for="brief">Your brief</label></h3>
+        <textarea id="brief" rows="9" readonly autocomplete="off" aria-describedby="length"></textarea>
+        <output id="length" role="status"></output>
+        <div class="hero-cta"><button id="copyBrief" disabled>Copy brief</button><button class="btn--ghost" id="saveDraft" disabled>Keep for comparison</button></div>
+        <div id="comparison" hidden>
+          <label for="previous">Earlier draft</label>
+          <textarea id="previous" rows="6" readonly autocomplete="off"></textarea>
+          <button class="btn--ghost" id="swapDraft">Swap drafts</button>
+        </div>
+        <p id="revision" role="status"></p>
+        <p>In <a href="https://discord.gg/6nVpw8YBjs">the home Discord</a>, run <code>/studio</code>, choose the same service and paste your brief into the description. For revisions, reply in your existing ticket.</p>
+      </div>
+    </div>
+  </section>
+  <footer><a href="commands.html">Command guide</a> · <a href="https://structdis.github.io/studio/disstruct-legal/privacy.html">Privacy policy</a></footer>
+</main>
+</body>
+</html>
