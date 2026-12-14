@@ -50,6 +50,8 @@ button:enabled:hover,.btn:hover{box-shadow:0 0 0 3px #5cbb9d66}
 .channel-tree details div{display:flex;align-items:center;gap:7px;font-size:15px;color:#e0edf2;padding:5px 6px}
 .channel-tree details div:hover{background:#1c3a44;border-radius:6px}
 .channel-tree details div span:first-child{flex:none;width:21px;text-align:center;color:#9fb4bc}
+.channel-tree .read-only{margin-left:auto;color:var(--glow);font-size:12px;white-space:nowrap}
+@media(max-width:480px){.channel-tree details div{flex-wrap:wrap}.channel-tree details div span:nth-child(2){max-width:calc(100% - 28px)}}
 @media(max-width:680px){.server-banner::before,.server-banner::after{display:none}.server-banner{padding:16px}.switch button{padding:8px 10px}}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
 .card,.tools,.commands{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px);min-width:0}

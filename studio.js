@@ -48,10 +48,15 @@ if(byId('layouts')){
       group.append(element('summary',category.name));
       for(const channel of category.channels){
         const row=element('div','');
-        const kind=channel.channelType==='voice'?'🔊':channel.access==='announcements'?'📣':'#';
-        const symbol=element('span',kind);
-        symbol.setAttribute('aria-label',kind==='🔊'?'Voice':kind==='📣'?'Announcement':'Text');
+        const isVoice=channel.channelType==='voice';
+        const symbol=element('span',isVoice?'🔊':'#');
+        symbol.setAttribute('aria-label',isVoice?'Voice room':'Text channel');
         row.append(symbol,element('span',channel.name));
+        if(channel.access==='announcements'){
+          const label=element('span','Read-only');
+          label.className='read-only';
+          row.append(label);
+        }
         if(channel.access==='staff'){
           const lock=element('span','🔒');
           lock.setAttribute('aria-label','Private');
