@@ -85,7 +85,9 @@
   <section>
     <h2 id="temporary-access">Temporary access</h2>
     <p>DisStruct works in your server for the project. Approving a plan allows the work to begin. You accept the result separately. There are no scheduled backups or background checks after departure.</p>
-    <p>Keep your snapshot receipt. The first handover creates a baseline if you have none. Later handovers add versions without replacing earlier ones. To update your server, review history or plan recovery, use <code>/disstruct customer invite</code> in the home Discord to reinstall DisStruct.</p>
+    <p>DisStruct saves the encrypted snapshot automatically at handover. Download the private text receipt if you want a copy of the snapshot ID and version. The first handover creates a baseline if you have none. Later handovers keep earlier versions intact.</p>
+    <p>To retrieve the latest verified receipt for a linked server, open <code>/studio</code> in the home Discord and select <strong>My dashboard report</strong>. The report covers your 50 most recent requests, including closed tickets. Only the verified snapshot owner receives the receipt.</p>
+    <p>To update your server, review the full version history or plan recovery, use <code>/disstruct customer invite</code> in the home Discord to reinstall DisStruct.</p>
   </section>
 
   <section>
@@ -114,7 +116,7 @@
       <li><strong>Selective recovery adds missing items.</strong> New roles have no permissions or members. New categories, text and voice channels are hidden from ordinary members. Owners and administrators can see them. Existing items stay intact. Messages, topics, role styling, original permissions and ownership are excluded.</li>
       <li><strong>You approve every change.</strong> No command applies changes without the current server owner approving a matching frozen code.</li>
       <li><strong>You control departure.</strong> Only the current owner can confirm the finished project. No separate operator action is required to leave.</li>
-      <li><strong>Back for a snapshot or recovery preview?</strong> Once all project handovers are complete, run <code>/disstruct vault finish</code> as the server owner. Choose <strong>Verify or save the current configuration and leave</strong> to receive a verified version and snapshot ID. Keep that receipt. Choose <strong>Leave without saving a snapshot</strong> to end the visit and keep your existing versions unchanged.</li>
+      <li><strong>Back for a snapshot or recovery preview?</strong> Once all project handovers are complete, run <code>/disstruct vault finish</code> as the server owner. Choose <strong>Verify or save the current configuration and leave</strong> to receive a private receipt with the verified version and snapshot ID. Choose <strong>Leave without saving a snapshot</strong> to end the visit and keep your existing versions unchanged.</li>
     </ul>
   </section>
 
