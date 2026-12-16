@@ -62,7 +62,7 @@ button:enabled:hover,.btn:hover{box-shadow:0 0 0 3px #5cbb9d66}
 .steps{list-style:none;padding:0;counter-reset:step}
 .steps li{counter-increment:step;position:relative;padding:14px 0 14px 54px;border-bottom:1px solid var(--line)}
 .steps li::before{content:counter(step);position:absolute;left:0;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--paper);font-weight:700}
-.steps strong,.commands small,output{display:block}
+.steps li>strong:first-child,.commands small,output{display:block}
 code{font:600 .94em/1.6 Consolas,monospace;color:var(--accent);overflow-wrap:anywhere}
 .commands dt{justify-content:space-between;gap:8px}
 .commands dd{margin:5px 0 0}
